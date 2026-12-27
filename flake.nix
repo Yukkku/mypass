@@ -3,7 +3,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
   };
   outputs =
-    { nixpkgs, ... }:
+    { self, nixpkgs, ... }:
     let
       lib = nixpkgs.lib;
       eachSystem = lib.genAttrs [
@@ -23,6 +23,10 @@
           mypass-cli = pkgs.callPackage ./mypass-cli { };
         }
       );
+
+      homeManagerModules.mypass = ./home-manager.nix;
+      homeManagerModules.default = self.homeManagerModules.mypass;
+
       devShells = eachSystem (
         system:
         let
